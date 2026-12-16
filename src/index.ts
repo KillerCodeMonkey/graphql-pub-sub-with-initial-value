@@ -56,7 +56,7 @@ export class PubSubWithIntialValue extends PubSub {
     return this.withInitialValue(this.asyncIterableIterator<T>(topic), (): Promise<T> => initialValueFn())
   }
 
-  public withCancel<T, P>(asyncIterator: AsyncIterator<T | undefined>, onCancel: (args?: P) => void, args?: P): AsyncIterator<T, any, undefined> {
+  public withCancel<T, P>(asyncIterator: AsyncIterator<T | undefined>, onCancel: (args?: P) => void, args?: P): AsyncIterator<T | undefined, any, any> {
     return withCancel<T, P>(asyncIterator, onCancel, args)
   }
 }

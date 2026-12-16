@@ -41,7 +41,7 @@ describe('index.ts', () => {
       const asyncIterator = pubsub.asyncIteratorWithInitialValue<TestData[]>('TOPIC', asyncInititalValueFn)
       let canceled = false
       withCancel(asyncIterator, () => canceled = true)
-      asyncIterator.return()
+      asyncIterator.return!()
       expect(canceled).toBe(true)
     })
   })
